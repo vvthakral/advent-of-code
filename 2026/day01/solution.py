@@ -5,24 +5,28 @@ from collections import Counter
 from math import prod
 from pathlib import Path
 
-DATA = Path(__file__).parent
 
+def load_data(fname):
+    return [int(x) for x in Path(fname).read_text().split()]
 
-def load(name: str = "input.txt") -> str:
-    return (DATA / name).read_text().strip()
+def find_freq(data):
+    freq = {}
+    for id in data:
+        if id not in freq:
+            freq[id]=1
+        else:
+            freq[id]+=1
+    return sorted(freq.items(), key=lambda kv: kv[1])
 
+def part1(freq):
+    return prod(x[0] for x in freq[-3:])
 
-def part1(data: str) -> int:
-    ranked = Counter(int(x) for x in data.split()).most_common()
-    return prod(value for value, _ in ranked[:3])
-
-
-def part2(data: str) -> int:
-    ranked = Counter(int(x) for x in data.split()).most_common()
-    return prod(value for value, _ in ranked[-3:])
-
+def part2(freq):
+    return prod(x[0] for x in freq[0:3])
 
 if __name__ == "__main__":
-    raw = load()
-    print("Part 1:", part1(raw))
-    print("Part 2:", part2(raw))
+    fname = "input.txt"
+    data = load_data(fname)
+    freq = find_freq(data)
+    print("Part 1:", part1(freq))
+    print("Part 2:", part2(freq))
