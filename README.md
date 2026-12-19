@@ -26,3 +26,7 @@ python 2026/day01/solution.py
 
 - Puzzle inputs are personal — keep `input.txt` out of git (see `.gitignore`).
 - Sample inputs from the puzzle text are fine to commit.
+
+## Questions
+
+- [2026 Day 1: Dusty Shed](https://adventofcode.com/2026/day/1)
