@@ -1,10 +1,8 @@
 # https://adventofcode.com/2026/day/1
 """Advent of Code 2026 - Day 1: Dusty Shed"""
 
-from collections import Counter
 from math import prod
 from pathlib import Path
-
 
 def load_data(fname):
     return [int(x) for x in Path(fname).read_text().split()]
